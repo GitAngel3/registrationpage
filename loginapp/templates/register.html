@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registration</title>
+    <style>
+        .error {
+            color: red;
+            font-size: 14px;
+        }
+        .success {
+            color: green;
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Registration Page</h2>
+
+{% if message %}
+    <p class="success">{{ message }}</p>
+{% endif %}
+
+<form method="post">
+    {% csrf_token %}
+
+    <div>
+        {{ form.full_name.label_tag }}<br>
+        {{ form.full_name }}
+        {% for error in form.full_name.errors %}
+            <div class="error">{{ error }}</div>
+        {% endfor %}
+    </div>
+    <br>
+
+    <div>
+        {{ form.email.label_tag }}<br>
+        {{ form.email }}
+        {% for error in form.email.errors %}
+            <div class="error">{{ error }}</div>
+        {% endfor %}
+    </div>
+    <br>
+
+    <div>
+        {{ form.password.label_tag }}<br>
+        {{ form.password }}
+        {% for error in form.password.errors %}
+            <div class="error">{{ error }}</div>
+        {% endfor %}
+    </div>
+    <br>
+
+    <button type="submit">Register</button>
+</form>
+
+</body>
+</html>
